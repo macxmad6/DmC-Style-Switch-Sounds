@@ -1,0 +1,104 @@
+[gd_scene load_steps=11 format=3 uid="uid://c23wihgak1ai1"]
+
+[ext_resource type="Script" path="res://main.gd" id="1_hxrhe"]
+[ext_resource type="AudioStream" uid="uid://e8m1wf7o3w2l" path="res://sounds/human_1.wav" id="2_inaen"]
+[ext_resource type="AudioStream" uid="uid://ckxsgmnacj07s" path="res://sounds/human_2.wav" id="3_8k271"]
+[ext_resource type="AudioStream" uid="uid://cg4sa1s7eg5sp" path="res://sounds/angel_1.wav" id="4_e5u28"]
+[ext_resource type="AudioStream" uid="uid://c4voxyoin5vwn" path="res://sounds/angel_2.wav" id="5_vwbmm"]
+[ext_resource type="AudioStream" uid="uid://c23lw3kesnuia" path="res://sounds/demon_1.wav" id="6_xfs5v"]
+[ext_resource type="AudioStream" uid="uid://duqqe8tgo1ccb" path="res://sounds/demon_2.wav" id="7_ca4qg"]
+[ext_resource type="Script" path="res://audio_manager.gd" id="8_xrj6f"]
+[ext_resource type="Script" path="res://input_manager.gd" id="9_ip6eo"]
+[ext_resource type="Script" path="res://h_slider.gd" id="10_07elh"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_hxrhe")
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="HumanSound1" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("2_inaen")
+
+[node name="HumanSound2" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("3_8k271")
+
+[node name="AngelSound1" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("4_e5u28")
+
+[node name="AngelSound2" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("5_vwbmm")
+
+[node name="DemonSound1" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("6_xfs5v")
+
+[node name="DemonSound2" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("7_ca4qg")
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("8_xrj6f")
+
+[node name="InputManager" type="Node" parent="."]
+script = ExtResource("9_ip6eo")
+
+[node name="SetHuman (Button)" type="Button" parent="."]
+anchors_preset = -1
+anchor_top = -0.042
+anchor_right = 0.03
+offset_top = 25.216
+offset_right = -26.56
+offset_bottom = 8.0
+
+[node name="SetAngel (Button)" type="Button" parent="."]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="SetDemon (Button)" type="Button" parent="."]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="HSlider" type="HSlider" parent="."]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 143.0
+offset_top = -50.0
+offset_right = 1043.0
+offset_bottom = 50.0
+grow_vertical = 2
+focus_mode = 0
+min_value = 60.0
+step = 5.0
+value = 100.0
+script = ExtResource("10_07elh")
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -255.0
+offset_top = -48.0
+offset_right = -100.0
+offset_bottom = -5.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(1.5, 1.5)
+text = "made by DEBZERK"
+
+[node name="Label2" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -432.0
+offset_top = 34.0
+offset_right = 16.0
+offset_bottom = 77.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+text = "0                                          Volume Level                                100"
+
+[connection signal="value_changed" from="HSlider" to="HSlider" method="_on_value_changed"]
